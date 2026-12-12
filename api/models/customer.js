@@ -9,9 +9,14 @@ const customer = pgTable("customer", {
     email: text().notNull().unique(),
     mobile: text().notNull().unique(),
     address: text().notNull(),
+    city: text(),
+    state: text(),
+    pincode: text(),
     gender: text().notNull(),
     otp: text(),
     otpExpiry: timestamp("otp_expiry"),
+    status: text().notNull().default("active"),
+    created_at: timestamp("created_at").defaultNow(),
 })
 
 module.exports = customer

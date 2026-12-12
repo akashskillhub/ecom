@@ -47,6 +47,11 @@ const adminLogin = async (req, res) => {
 };
 const adminLogout = async (req, res) => {
     try {
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: config.NODE_ENV === "production",
+            path: "/",
+        })
 
         return res.status(200).json({
             message: "logout success",

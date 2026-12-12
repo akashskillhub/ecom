@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import axios from 'axios'
 import clsx from 'clsx'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
 import { useAdminLoginMutation } from '../../redux/services/auth.service'
+import { getApiErrorMessage } from '../../utils/api-error'
 
 const loginSchema = z.object({
   email: z
@@ -15,19 +15,14 @@ const loginSchema = z.object({
   password: z.string().min(1, 'Password is required'),
 })
 
-const API_URL =
-  import.meta.env.VITE_NODE_ENV === 'development'
-    ? import.meta.env.VITE_LOCAL_API_URL
-    : import.meta.env.VITE_LIVE_API_URL
-
 function Login() {
-  const [adminLogin, { isLoading, isError, isSuccess, error }] = useAdminLoginMutation()
+  const [adminLogin, { isLoading }] = useAdminLoginMutation()
   const navigate = useNavigate()
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -39,22 +34,14 @@ function Login() {
 
   const onSubmit = async (values) => {
     try {
-      // const { data } = await axios.post(
-      //   `${API_URL}/auth/admin/signin`,
-      //   values,
-      //   { withCredentials: true },
-      // )
       await adminLogin(values).unwrap()
       toast.success('Login successful')
       reset()
       navigate('/admin')
     } catch (error) {
-      const message =
-        axios.isAxiosError(error) && error.response?.data?.message
-          ? error.response.data.message
-          : 'Unable to login. Please try again.'
-
-      toast.error(message)
+      toast.error(
+        getApiErrorMessage(error, 'Unable to login. Please try again.'),
+      )
     }
   }
 

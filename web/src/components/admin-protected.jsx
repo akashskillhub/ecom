@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux"
 import { Navigate } from "react-router-dom"
 
-const AdminProtected = ({ children, test }) => {
+const AdminProtected = ({ children }) => {
     const { user } = useSelector(state => state.auth)
     return user
         ? children

@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "seed": "node seeder/index.js"
+    "seed": "node seeder/index.js",
+    "migrate:public": "node seeder/public-migration.js",
+    "migrate:admin": "node seeder/admin-migration.js"
   },
   "keywords": [],
   "author": "",

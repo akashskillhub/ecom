@@ -8,8 +8,11 @@ const authSlice = createSlice({
     name: 'authSlice',
     initialState: { count: 10, user: JSON.parse(localStorage.getItem("ecom-user")) },
     reducers: {
-        inc: (state, { payload }) => {
+        inc: (state) => {
             state.count++;
+        },
+        clearSession: (state) => {
+            state.user = null;
         }
     },
     extraReducers: builder =>
@@ -18,12 +21,12 @@ const authSlice = createSlice({
                 state.user = payload.result; // from backend
                 localStorage.setItem("ecom-user", JSON.stringify(payload.result))
             })
-            .addMatcher(authApi.endpoints.adminLogout.matchFulfilled, (state, { payload }) => {
+            .addMatcher(authApi.endpoints.adminLogout.matchFulfilled, (state) => {
                 state.user = null // from backend
                 localStorage.removeItem("ecom-user")
             }),
 
 })
 
-export const { inc } = authSlice.actions;
+export const { inc, clearSession } = authSlice.actions;
 export default authSlice.reducer;

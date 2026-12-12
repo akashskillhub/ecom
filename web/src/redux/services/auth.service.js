@@ -3,7 +3,10 @@ import config from '../../config';
 
 export const authApi = createApi({
     reducerPath: 'authApi',
-    baseQuery: fetchBaseQuery({ baseUrl: `${config.API_URL}/auth` }),
+    baseQuery: fetchBaseQuery({
+        baseUrl: `${config.API_URL}/auth`,
+        credentials: 'include'
+    }),
     tagTypes: [],
     endpoints: (builder) => ({
 
