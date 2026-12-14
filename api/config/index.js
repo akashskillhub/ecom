@@ -14,6 +14,15 @@ const config = {
     CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME,
     CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,
     CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET,
+    EMAIL: process.env.EMAIL,
+    EMAIL_PASS: process.env.EMAIL_PASS,
+    APP_NAME: process.env.APP_NAME || "Shop Admin",
+    OTP_SECRET: process.env.OTP_SECRET,
+    OTP_EXPIRY_MINUTES: process.env.OTP_EXPIRY_MINUTES || 5,
+    OTP_MAX_ATTEMPTS: process.env.OTP_MAX_ATTEMPTS || 5,
+    OTP_RESEND_COOLDOWN_SECONDS: process.env.OTP_RESEND_COOLDOWN_SECONDS || 60,
+    CUSTOMER_SESSION_DAYS: process.env.CUSTOMER_SESSION_DAYS || 7,
+    CUSTOMER_REFRESH_DAYS: process.env.CUSTOMER_REFRESH_DAYS || 30,
 }
 
 module.exports = config

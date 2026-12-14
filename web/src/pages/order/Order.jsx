@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import clsx from 'clsx'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
@@ -11,6 +12,7 @@ import {
   useGetCartQuery,
   usePlaceOrderMutation,
 } from '../../redux/services/public.service'
+import { selectCustomer } from '../../redux/slices/customer.slice'
 import { getApiErrorMessage } from '../../utils/api-error'
 import { formatPrice } from '../../utils/product'
 
@@ -246,6 +248,7 @@ function OrderSkeleton() {
 }
 
 function Order() {
+  const customer = useSelector(selectCustomer)
   const {
     data,
     isLoading: isCartLoading,
@@ -270,6 +273,25 @@ function Order() {
     defaultValues,
     mode: 'onTouched',
   })
+
+  // Pre-fill only when an authenticated customer is available. Guests keep the
+  // existing blank checkout form.
+  useEffect(() => {
+    if (!customer) {
+      return
+    }
+
+    reset({
+      fullName: customer.name ?? '',
+      email: customer.email ?? '',
+      mobile: customer.mobile ?? '',
+      address: customer.address ?? '',
+      city: customer.city ?? '',
+      state: customer.state ?? '',
+      pincode: customer.pincode ?? '',
+      gender: customer.gender ?? '',
+    })
+  }, [customer, reset])
 
   const cart = data?.result
   const items = cart?.items ?? []

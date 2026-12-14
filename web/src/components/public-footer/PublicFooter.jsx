@@ -29,6 +29,9 @@ function PublicFooter() {
             <Link to="/cart" className="link-light text-decoration-none">
               Cart
             </Link>
+            <Link to="/account" className="link-light text-decoration-none">
+              My account
+            </Link>
             <Link to="/login" className="link-light text-decoration-none">
               Admin login
             </Link>

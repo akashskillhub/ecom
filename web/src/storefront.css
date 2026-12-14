@@ -333,6 +333,58 @@ html {
   letter-spacing: -0.02em;
 }
 
+.store-account-hero {
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 78% 22%,
+      rgba(13, 110, 253, 0.55),
+      transparent 46%
+    ),
+    linear-gradient(135deg, var(--store-ink), var(--store-ink-soft));
+}
+
+.store-account-feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(13, 110, 253, 0.12);
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+.store-otp-input {
+  max-width: 18rem;
+  margin-inline: auto;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+
+.store-order-card {
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.store-order-card:hover {
+  border-color: #0d6efd !important;
+  box-shadow: 0 0.5rem 1.25rem rgba(13, 110, 253, 0.1);
+}
+
+.store-navbar .dropdown-menu {
+  min-width: 15rem;
+}
+
+.store-navbar .dropdown-item-text {
+  white-space: normal;
+}
+
 @media (min-width: 992px) {
   .py-lg-6 {
     padding-top: 5.5rem !important;

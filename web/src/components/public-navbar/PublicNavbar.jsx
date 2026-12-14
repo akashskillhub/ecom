@@ -1,7 +1,14 @@
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import { useGetCartQuery } from '../../redux/services/public.service'
+import { useLogoutMutation } from '../../redux/services/customer.service'
+import {
+  selectCustomer,
+  selectCustomerInitialized,
+} from '../../redux/slices/customer.slice'
 
 const CartIcon = () => (
   <svg
@@ -42,6 +49,9 @@ function PublicNavbar() {
   const location = useLocation()
   const navigate = useNavigate()
   const cartCount = cartData?.result?.summary?.itemCount ?? 0
+  const customer = useSelector(selectCustomer)
+  const customerInitialized = useSelector(selectCustomerInitialized)
+  const [logout, { isLoading: isLoggingOut }] = useLogoutMutation()
 
   const searchFromUrl = new URLSearchParams(location.search).get('search') || ''
   const [searchTerm, setSearchTerm] = useState(searchFromUrl)
@@ -64,6 +74,18 @@ function PublicNavbar() {
 
     closeNavbar()
     navigate(query ? `/?search=${encodeURIComponent(query)}` : '/')
+  }
+
+  const handleLogout = async () => {
+    try {
+      await logout().unwrap()
+    } catch {
+      // The API clear is idempotent; local state is cleared either way.
+    } finally {
+      closeNavbar()
+      toast.success('Signed out successfully')
+      navigate('/')
+    }
   }
 
   return (
@@ -133,6 +155,85 @@ function PublicNavbar() {
                 Admin
               </NavLink>
             </li>
+            {customerInitialized && (
+              <li className="nav-item dropdown">
+                {customer ? (
+                  <>
+                    <button
+                      type="button"
+                      className="nav-link dropdown-toggle border-0 bg-transparent text-start"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      {customer.name ? customer.name.split(' ')[0] : 'Account'}
+                    </button>
+                    <ul className="dropdown-menu dropdown-menu-end shadow-sm">
+                      <li>
+                        <span className="dropdown-item-text small text-muted">
+                          Signed in as
+                          <strong className="d-block text-dark text-break">
+                            {customer.email}
+                          </strong>
+                        </span>
+                      </li>
+                      <li>
+                        <hr className="dropdown-divider" />
+                      </li>
+                      <li>
+                        <Link
+                          to="/account"
+                          className="dropdown-item"
+                          onClick={closeNavbar}
+                        >
+                          Dashboard
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          to="/account/orders"
+                          className="dropdown-item"
+                          onClick={closeNavbar}
+                        >
+                          My orders
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          to="/account/profile"
+                          className="dropdown-item"
+                          onClick={closeNavbar}
+                        >
+                          Profile
+                        </Link>
+                      </li>
+                      <li>
+                        <hr className="dropdown-divider" />
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          className="dropdown-item"
+                          onClick={handleLogout}
+                          disabled={isLoggingOut}
+                        >
+                          {isLoggingOut ? 'Signing out…' : 'Sign out'}
+                        </button>
+                      </li>
+                    </ul>
+                  </>
+                ) : (
+                  <NavLink
+                    to="/account/login"
+                    onClick={closeNavbar}
+                    className={({ isActive }) =>
+                      clsx('nav-link', { active: isActive })
+                    }
+                  >
+                    Sign in
+                  </NavLink>
+                )}
+              </li>
+            )}
           </ul>
 
           <form

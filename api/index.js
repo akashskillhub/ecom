@@ -19,6 +19,7 @@ app.get("/health", async (req, res) => {
 app.use("/auth", require("./routes/auth.routes"))
 app.use("/admin", require("./routes/admin.routes"))
 app.use("/public", require("./routes/public.routes"))
+app.use("/customer", require("./routes/customer.routes"))
 
 app.listen(5000, () => {
     console.log(`app running`)
